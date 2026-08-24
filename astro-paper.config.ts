@@ -4,8 +4,9 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://tech.okeyreview.com/",
     title: "OkeyReview Tech",
-    description: "In-depth reviews, benchmarks, and comparisons of top AI tools and software.",
-    author: "OkeyReview Team",
+    description:
+      "Authoritative evaluations, LLM benchmarks, in-depth SaaS reviews, and developer tool comparisons to help tech teams and builders choose the right software.",
+    author: "Tan Le",
     profile: "https://tech.okeyreview.com/about/",
     ogImage: "default-og.jpg",
     lang: "en",
@@ -30,6 +31,7 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "mail", url: "mailto:info.okeyreview@gmail.com" },
     { name: "facebook", url: "https://www.facebook.com/okeyreview/" },
+    { name: "x", url: "https://x.com/okeyreview_auth" },
   ],
   shareLinks: [
     { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
@@ -38,3 +40,4 @@ export default defineAstroPaperConfig({
     { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
   ],
 });
+

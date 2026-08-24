@@ -17,23 +17,51 @@ const currentYear = new Date().getFullYear();
   class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
   {...attrs}
 >
-  <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
-  >
-    <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
+  <div class="border-border border-t pt-6 pb-6 sm:pt-8 sm:pb-8">
+    <!-- Legal & Compliance Navigation Bar -->
+    <nav
+      aria-label="Legal and Policy Navigation"
+      class="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium text-skin-base/80 sm:text-sm"
+    >
+      <a
+        href="/posts/policy/affiliate-disclosure/"
+        class="hover:text-skin-accent underline decoration-dashed underline-offset-4 transition-colors"
+      >
+        Affiliate Disclosure
+      </a>
+      <span class="text-skin-base/40 select-none" aria-hidden="true">•</span>
+      <a
+        href="/posts/policy/privacy-policy/"
+        class="hover:text-skin-accent underline decoration-dashed underline-offset-4 transition-colors"
+      >
+        Privacy Policy
+      </a>
+      <span class="text-skin-base/40 select-none" aria-hidden="true">•</span>
+      <a
+        href="/posts/policy/terms-of-service/"
+        class="hover:text-skin-accent underline decoration-dashed underline-offset-4 transition-colors"
+      >
+        Terms of Service
+      </a>
+      <span class="text-skin-base/40 select-none" aria-hidden="true">•</span>
+      <a
+        href="/about/"
+        class="hover:text-skin-accent underline decoration-dashed underline-offset-4 transition-colors"
+      >
+        Contact Us
+      </a>
+    </nav>
+
+    <!-- Socials & Copyright Row -->
+    <div
+      class="flex flex-col items-center justify-between gap-y-4 pt-2 sm:flex-row-reverse"
+    >
+      <Socials />
+      <div class="flex flex-col items-center text-xs text-skin-base/70 whitespace-nowrap sm:flex-row sm:text-sm">
+        <span>{t.footer.copyright} &#169; {currentYear} OkeyReview Tech</span>
+        <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
+        <span>{t.footer.allRightsReserved}</span>
+      </div>
     </div>
   </div>
-<div class="my-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-skin-base/70">
-  <a href="/posts/policy/affiliate-disclosure/" class="hover:text-skin-accent underline decoration-dashed">Affiliate Disclosure</a>
-  <span>•</span>
-  <a href="/posts/policy/privacy-policy/" class="hover:text-skin-accent underline decoration-dashed">Privacy Policy</a>
-  <span>•</span>
-  <a href="/posts/policy/terms-of-service/" class="hover:text-skin-accent underline decoration-dashed">Terms of Service</a>
-  <span>•</span>
-  <a href="/about/" class="hover:text-skin-accent underline decoration-dashed">Contact Us</a>
-</div>
 </footer>

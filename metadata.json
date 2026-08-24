@@ -1,6 +1,6 @@
 {
-  "name": "Affiliate AI Sites",
-  "description": "In-depth reviews, benchmarks, and comparisons of top AI tools and software built with AstroPaper.",
+  "name": "OkeyReview Tech",
+  "description": "Authoritative evaluations, LLM benchmarks, in-depth SaaS reviews, and developer tool comparisons to help tech teams and builders choose the right software.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
