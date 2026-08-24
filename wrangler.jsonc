@@ -3,9 +3,13 @@
   "name": "affiliate-ai-sites-v2",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "bun run build"
+  },
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
 }
+
