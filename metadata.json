@@ -1,0 +1,6 @@
+{
+  "name": "Affiliate AI Sites",
+  "description": "In-depth reviews, benchmarks, and comparisons of top AI tools and software built with AstroPaper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
