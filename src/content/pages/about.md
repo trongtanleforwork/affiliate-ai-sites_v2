@@ -58,9 +58,8 @@ Every tool, platform, and API reviewed on OkeyReview Tech undergoes a multi-phas
 
 We welcome questions, developer pitches, benchmark data corrections, and partnership inquiries through our verified communication lines:
 
-* **Founder & Lead Editor:** Tan Le ([trongtanleforwork@gmail.com](mailto:trongtanleforwork@gmail.com))
+* **Founder & Lead Editor:** Tan Le
 * **Official Editorial Support:** [info.okeyreview@gmail.com](mailto:info.okeyreview@gmail.com)
-* **Direct Support Hotline:** (+84) 0948.592.349
 * **Website:** [https://tech.okeyreview.com/](https://tech.okeyreview.com/)
 * **Official Facebook Page:** [https://www.facebook.com/okeyreview/](https://www.facebook.com/okeyreview/)
 * **Official X (Twitter):** [https://x.com/okeyreview_auth](https://x.com/okeyreview_auth)

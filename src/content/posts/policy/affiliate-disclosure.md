@@ -48,9 +48,8 @@ These partnerships help fund our testing lab, API credit costs, infrastructure s
 
 If you have any questions, feedback, or inquiries regarding our affiliate partnerships, editorial guidelines, or testing methodologies, please contact our editorial team:
 
-* **Founder & Lead Editor:** Tan Le ([trongtanleforwork@gmail.com](mailto:trongtanleforwork@gmail.com))
+* **Founder & Lead Editor:** Tan Le
 * **Official Editorial Support:** [info.okeyreview@gmail.com](mailto:info.okeyreview@gmail.com)
-* **Support Hotline:** (+84) 0948.592.349
 * **Website:** [https://tech.okeyreview.com/](https://tech.okeyreview.com/)
 * **Official Facebook:** [facebook.com/okeyreview](https://www.facebook.com/okeyreview/)
 * **Official X (Twitter):** [x.com/okeyreview_auth](https://x.com/okeyreview_auth)

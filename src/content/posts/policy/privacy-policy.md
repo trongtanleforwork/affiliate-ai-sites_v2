@@ -67,9 +67,7 @@ We employ modern encryption (TLS/HTTPS), hardened DNS configurations, and secure
 For any privacy-related questions, data requests, or compliance inquiries, please contact our designated Data Protection Officer:
 
 * **Data Controller:** Tan Le
-* **Direct Email:** [trongtanleforwork@gmail.com](mailto:trongtanleforwork@gmail.com)
 * **Official Support:** [info.okeyreview@gmail.com](mailto:info.okeyreview@gmail.com)
-* **Hotline:** (+84) 0948.592.349
 * **Official Address / Portal:** [https://tech.okeyreview.com/](https://tech.okeyreview.com/)
 * **Social Channels:** [Facebook](https://www.facebook.com/okeyreview/) | [X (Twitter)](https://x.com/okeyreview_auth)
 

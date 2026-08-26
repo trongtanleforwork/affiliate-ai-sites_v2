@@ -44,9 +44,8 @@ To the fullest extent permitted by applicable law, OkeyReview Tech, its founder 
 
 For legal notices, partnership inquiries, or general questions regarding these Terms of Service:
 
-* **Founder & Lead Editor:** Tan Le ([trongtanleforwork@gmail.com](mailto:trongtanleforwork@gmail.com))
+* **Founder & Lead Editor:** Tan Le
 * **Official Editorial Support:** [info.okeyreview@gmail.com](mailto:info.okeyreview@gmail.com)
-* **Hotline:** (+84) 0948.592.349
 * **Website:** [https://tech.okeyreview.com/](https://tech.okeyreview.com/)
 * **Official Channels:** [Facebook](https://www.facebook.com/okeyreview/) | [X (Twitter)](https://x.com/okeyreview_auth)
 
