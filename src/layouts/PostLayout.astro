@@ -19,7 +19,10 @@ const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  headline: title ?? site.title,
+  headline: (title ?? site.title).replace(` | ${site.title}`, ""),
+  description,
+  mainEntityOfPage: canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href,
+  publisher: { "@type": "Organization", name: site.title, url: site.url },
   image: ogImage,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),

@@ -1,0 +1,71 @@
+---
+/** Decorative post cover drawn in CSS and SVG, so no image has to be downloaded. */
+type Props = { title: string; tags: string[]; class?: string };
+
+const { title, tags, class: className } = Astro.props;
+
+// "Cursor AI vs GitHub Copilot: ..." becomes a head-to-head cover.
+const pair = title.match(/^(.+?)\s+vs\.?\s+(.+?):/i);
+const versus = pair && pair[1].length <= 18 && pair[2].length <= 18;
+
+const icons: Record<string, [string, string]> = {
+  "air-purifiers": [
+    "M20 8h24a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6zM25 30h14M25 37h14M25 44h14M32 14a4 4 0 1 0 0 8a4 4 0 1 0 0-8",
+    "#bfe8d6",
+  ],
+  kitchen: [
+    "M8 28h34v8a10 10 0 0 1-10 10H18A10 10 0 0 1 8 36zM42 31l16-5M18 20c-3-4 3-6 0-10M28 20c-3-4 3-6 0-10",
+    "#d5efd0",
+  ],
+  automotive: [
+    "M8 44V33l6-13h36l6 13v11zM8 33h48M14 44v7M50 44v7M17 39h6M41 39h6",
+    "#d9e4ff",
+  ],
+  "sleep-gear": [
+    "M6 50V16M6 40h52v10M6 30h44a8 8 0 0 1 8 8v2M12 30h14v10H12z",
+    "#e6dcff",
+  ],
+  beauty: [
+    "M32 8c10 13 16 21 16 30a16 16 0 0 1-32 0c0-9 6-17 16-30zM24 39a8 8 0 0 0 8 8",
+    "#ffd9d9",
+  ],
+  "home-decor": [
+    "M32 20a18 18 0 1 0 0 36a18 18 0 1 0 0-36M32 28a6 6 0 1 0 0 12a6 6 0 1 0 0-12M32 6v7M14 12l5 6M50 12l-5 6",
+    "#cdeaf2",
+  ],
+  edc: [
+    "M20 11a11 11 0 1 0 0 22a11 11 0 1 0 0-22M28 30l24 24M42 44l6-6M48 50l6-6",
+    "#ffe3c2",
+  ],
+  "smart-home": ["M8 30L32 10l24 20M14 27v27h36V27M26 54V40h12v14", "#cdeaf2"],
+  "home-office": ["M8 14h48v30H8zM24 54h16M32 44v10", "#e6dcff"],
+  "ai-audio": ["M10 26v12M20 18v28M30 8v48M40 18v28M50 26v12", "#bfe8d6"],
+  "ai-video": ["M8 14h48v36H8zM26 23l16 9l-16 9z", "#d9e4ff"],
+};
+
+const fallback: [string, string] = [
+  "M14 8h26l10 10v38H14zM40 8v10h10M22 30h20M22 38h20M22 46h12",
+  "#d9e4ff",
+];
+const [path, tint] = tags.map(tag => icons[tag]).find(Boolean) ?? fallback;
+---
+
+{
+  versus ? (
+    <div class:list={["cover cover-versus", className]} aria-hidden="true">
+      <span>{pair[1]}</span>
+      <span>{pair[2]}</span>
+      <i>vs</i>
+    </div>
+  ) : (
+    <div
+      class:list={["cover cover-icon", className]}
+      style={{ background: tint }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64">
+        <path d={path} />
+      </svg>
+    </div>
+  )
+}

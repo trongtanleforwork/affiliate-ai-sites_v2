@@ -64,6 +64,24 @@ export default defineConfig({
   },
   fonts: [
     {
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-bricolage",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [700, 800],
+      styles: ["normal"],
+      subsets: ["latin"],
+    },
+    {
+      name: "Source Sans 3",
+      cssVariable: "--font-source-sans",
+      provider: fontProviders.google(),
+      fallbacks: ["sans-serif"],
+      weights: [400, 600, 700],
+      styles: ["normal", "italic"],
+      subsets: ["latin"],
+    },
+    {
       name: "Google Sans Code",
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
