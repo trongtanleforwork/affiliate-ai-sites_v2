@@ -93,7 +93,13 @@
     padding: 1.75rem;
   }
   .feature-versus > .cover {
+    aspect-ratio: auto;
+    height: clamp(14rem, 26vw, 18rem);
+    min-height: 0;
     font-size: clamp(1.75rem, 5vw, 3.75rem);
+  }
+  [data-theme="dark"] .cover-versus span:first-child {
+    background: #2e4066;
   }
 
   .cover {
