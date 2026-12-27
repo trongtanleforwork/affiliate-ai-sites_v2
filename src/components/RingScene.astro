@@ -1,0 +1,67 @@
+---
+/** Hero illustration: objects passing through the ring from the logo. */
+import type { CollectionEntry } from "astro:content";
+import { getArt, getArtFiles } from "@/art";
+import { brand } from "@/brand";
+import { getPostUrl } from "@/utils/getPostPaths";
+import ArtImage from "./ArtImage.astro";
+
+type Props = { posts: CollectionEntry<"posts">[] };
+
+const { posts } = Astro.props;
+const ring = getArtFiles("ring");
+
+// Where each object starts, so it flies out from the middle of the ring.
+const from = [
+  ["110%", "60%"],
+  ["40%", "0%"],
+  ["-90%", "110%"],
+  ["-130%", "10%"],
+  ["-60%", "-80%"],
+];
+
+const objects = brand.scene.flatMap((name, i) => {
+  const post = posts.find(({ data }) => getArt(data.tags).name === name);
+  if (!post) return [];
+  return [{ i, post, art: getArt(post.data.tags) }];
+});
+---
+
+<div class="scene" data-scene>
+  <div class="plinth"></div>
+  <ArtImage
+    art={ring}
+    sizes="(min-width: 62rem) 350px, 55vw"
+    eager
+    class="hoop"
+  />
+  {
+    objects.map(({ i, post, art }) => (
+      <a
+        href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+        class:list={["obj", `obj-${i + 1}`]}
+        style={`--i:${i};--from-x:${from[i][0]};--from-y:${from[i][1]}`}
+        aria-label={post.data.title}
+      >
+        <span class="obj-enter">
+          <span class="obj-float">
+            <ArtImage
+              {art}
+              sizes="(min-width: 62rem) 220px, 38vw"
+              eager
+            />
+          </span>
+        </span>
+        <span class="obj-label" aria-hidden="true">
+          {art.label}
+        </span>
+      </a>
+    ))
+  }
+  <ArtImage
+    art={ring}
+    sizes="(min-width: 62rem) 350px, 55vw"
+    eager
+    class="hoop hoop-front"
+  />
+</div>

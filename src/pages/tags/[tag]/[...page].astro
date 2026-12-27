@@ -5,13 +5,14 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Main from "@/components/Main.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Card from "@/components/Card.astro";
+import Tile from "@/components/Tile.astro";
 import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { slugifyAll } from "@/utils/slugify";
 import { useTranslations } from "@/i18n";
+import { topicLabel } from "@/utils/topicLabel";
 import config from "@/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
@@ -35,23 +36,29 @@ const { page, tagName } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const topic = topicLabel(tagName);
+const pageSuffix = page.currentPage > 1 ? `, page ${page.currentPage}` : "";
 ---
 
-<Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}>
+<Layout
+  title={`${topic} reviews${pageSuffix} | ${config.site.title}`}
+  description={`${t.pages.tagDesc} ${topic} on ${config.site.title}: ${page.data.map(({ data }) => data.title.split(":")[0]).slice(0, 3).join(", ")}.`}
+>
   <Header />
 
   <Breadcrumb />
 
   <Main
-    pageTitle={`${t.pages.tagTitle}: ${tagName}`}
-    pageDesc={`${t.pages.tagDesc} "${tagName}".`}
+    pageTitle={topic}
+    pageDesc={`${t.pages.tagDesc} ${topic.toLowerCase()}.`}
+    wide
   >
-    <ul>
-      {page.data.map(data => <Card {...data} />)}
+    <ul class="tiles">
+      {page.data.map(post => <Tile {post} heading="h2" />)}
     </ul>
   </Main>
 
   <Pagination {page} />
 
-  <Footer noMarginTop={page.lastPage > 1} />
+  <Footer />
 </Layout>

@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getArt } from "@/art";
+import { brand } from "@/brand";
+import { getPostUrl } from "@/utils/getPostPaths";
+import { formatDate } from "@/utils/formatDate";
+import ArtImage from "./ArtImage.astro";
+import Cover from "./Cover.astro";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+  feature?: boolean;
+  heading?: "h2" | "h3";
+};
+
+const { post, feature = false, heading: Heading = "h3" } = Astro.props;
+const { title, description, tags, pubDatetime, modDatetime } = post.data;
+
+const art = getArt(tags);
+const date = modDatetime ?? pubDatetime;
+const isCard = brand.coverStyle === "duel";
+const sizes = feature ? "(min-width: 62rem) 400px, 220px" : "220px";
+---
+
+<li
+  class:list={[
+    "tile",
+    `stage-${art.stage}`,
+    { "tile-feature": feature, "tile-card": isCard },
+  ]}
+>
+  <a
+    href={getPostUrl(post.id, post.filePath, Astro.currentLocale)}
+    class="tile-link"
+  >
+    {isCard && <Cover {title} {tags} {sizes} eager={feature} />}
+    <div class="tile-text">
+      <Heading class="tile-title">{title}</Heading>
+      {(feature || isCard) && <p class="tile-desc">{description}</p>}
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </div>
+    {
+      !isCard && (
+        <div class="tile-stage">
+          <ArtImage {art} {sizes} eager={feature} class="art" />
+        </div>
+      )
+    }
+  </a>
+</li>

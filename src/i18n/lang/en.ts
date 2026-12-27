@@ -3,8 +3,8 @@ import type { UIStrings } from "../types";
 export default {
   nav: {
     home: "Home",
-    posts: "Posts",
-    tags: "Tags",
+    posts: "Reviews",
+    tags: "Topics",
     about: "About",
     archives: "Archives",
     search: "Search",
@@ -12,15 +12,15 @@ export default {
   post: {
     publishedAt: "Published at",
     updatedAt: "Updated",
-    sharePostIntro: "Share this post:",
+    sharePostIntro: "Share this review",
     sharePostOn: "Share this post on {{platform}}",
     sharePostViaEmail: "Share this post via email",
     tagLabel: "Tags",
     backToTop: "Back to top",
     goBack: "Go back",
     editPage: "Edit page",
-    previousPost: "Previous Post",
-    nextPost: "Next Post",
+    previousPost: "Previous review",
+    nextPost: "Next review",
   },
   pagination: {
     prev: "Prev",
@@ -38,20 +38,20 @@ export default {
     allRightsReserved: "All rights reserved.",
   },
   pages: {
-    tagTitle: "Tag",
-    tagDesc: "All the articles with the tag",
+    tagTitle: "Topic",
+    tagDesc: "Every review about",
 
-    tagsTitle: "Tags",
-    tagsDesc: "All the tags used in posts.",
+    tagsTitle: "Topics",
+    tagsDesc: "Pick a topic to see every review about it.",
 
-    postsTitle: "Posts",
-    postsDesc: "All the articles I've posted.",
+    postsTitle: "All reviews",
+    postsDesc: "Every guide and comparison, newest first.",
 
-    archivesTitle: "Archives",
-    archivesDesc: "All the articles I've archived.",
+    archivesTitle: "Archive",
+    archivesDesc: "Every review by month.",
 
     searchTitle: "Search",
-    searchDesc: "Search any article ...",
+    searchDesc: "Find a product, a brand or a comparison.",
   },
   a11y: {
     skipToContent: "Skip to content",
@@ -65,7 +65,7 @@ export default {
   },
   notFound: {
     title: "404 Not Found",
-    message: "Page Not Found",
-    goHome: "Go back home",
+    message: "This page doesn't exist or has moved.",
+    goHome: "Go to the home page",
   },
 } satisfies UIStrings;

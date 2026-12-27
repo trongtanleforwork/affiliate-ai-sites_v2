@@ -8,7 +8,7 @@ export default defineAstroPaperConfig({
       "Authoritative evaluations, LLM benchmarks, in-depth SaaS reviews, and developer tool comparisons to help tech teams and builders choose the right software.",
     author: "Tan Le",
     profile: "https://tech.okeyreview.com/about/",
-    ogImage: "default-og.jpg",
+    ogImage: "og.png",
     lang: "en",
     timezone: "UTC",
     dir: "ltr",

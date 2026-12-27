@@ -13,26 +13,53 @@
 /* Light theme values */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --background: #ffffff;
+  --backdrop: #f4f7fb;
+  --surface: #ffffff;
   --foreground: #172236;
   --accent: #08766e;
   --accent-foreground: #ffffff;
-  --muted: #e6ecec;
-  --muted-foreground: #546174;
-  --border: #d5dedd;
-  --wash: #eef3f2;
+  --muted: #e8eef4;
+  --muted-foreground: #4a5870;
+  --border: #dbe3ec;
+  --wash: #e9f6f5;
   --bright: #20d5c7;
+  --glass: rgb(255 255 255 / 0.72);
+  --shadow: 0 24px 50px -28px rgb(20 30 44 / 0.34);
+  --edge: inset 0 0 0 1px rgb(20 45 90 / 0.08);
+
+  /* Stage colours behind the illustrations, plus a stronger one for duels */
+  --mint: #cfeede;
+  --sky: #cfe5fb;
+  --lilac: #ded7f8;
+  --peach: #fcdcc6;
+  --lemon: #ecf2b4;
+  --duel: #172236;
 }
 
 /* Dark theme values */
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #111a2b;
+  --backdrop: #0e1625;
+  --surface: #182338;
   --foreground: #eef3f8;
   --accent: #3fe0d2;
   --accent-foreground: #111a2b;
   --muted: #24314a;
   --muted-foreground: #a9b6ca;
   --border: #2c3a52;
-  --wash: #192438;
+  --wash: #1b2940;
   --bright: #20d5c7;
+  --glass: rgb(24 35 56 / 0.72);
+  --shadow: 0 24px 50px -28px rgb(0 0 0 / 0.7);
+  --edge: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+
+  --mint: #1f4a42;
+  --sky: #1f3f64;
+  --lilac: #383363;
+  --peach: #5a3a36;
+  --lemon: #434c22;
+  --duel: #2e4066;
 }

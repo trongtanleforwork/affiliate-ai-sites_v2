@@ -2,7 +2,6 @@
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -16,19 +15,18 @@ const t = useTranslations(locale);
 
   <main
     id="main-content"
-    class="app-layout my-1 flex flex-1 items-center justify-center"
+    class="app-layout flex flex-1 flex-col items-center justify-center py-20 text-center"
   >
-    <div class="mb-14 flex flex-col items-center justify-center">
-      <h1 class="text-accent text-9xl font-bold">404</h1>
-      <span aria-hidden="true"> ¯\_(ツ)_/¯ </span>
-      <p class="mt-4 text-2xl sm:text-3xl">{t.notFound.message}</p>
-      <LinkButton
-        href={getRelativeLocaleUrl(locale, "")}
-        class="my-6 text-lg underline decoration-dashed underline-offset-8"
-      >
+    <h1 class="page-title">{t.notFound.message}</h1>
+    <p class="page-desc">Try searching, or browse every review.</p>
+    <p class="flex flex-wrap justify-center gap-3">
+      <a href={getRelativeLocaleUrl(locale, "posts")} class="button-link">
+        {t.pages.postsTitle}
+      </a>
+      <a href={getRelativeLocaleUrl(locale, "")} class="pill">
         {t.notFound.goHome}
-      </LinkButton>
-    </div>
+      </a>
+    </p>
   </main>
 
   <Footer />

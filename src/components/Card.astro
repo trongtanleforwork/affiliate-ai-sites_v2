@@ -1,31 +1,26 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
-import { toTransitionName } from "@/utils/toTransitionName";
-import Datetime from "./Datetime.astro";
+import { formatDate } from "@/utils/formatDate";
 import Cover from "./Cover.astro";
 
-type Props = {
-  variant?: "h2" | "h3";
-} & CollectionEntry<"posts">;
+type Props = CollectionEntry<"posts">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
-
-const { title, description, tags, ...props } = data;
+const { id, data, filePath } = Astro.props;
+const date = data.modDatetime ?? data.pubDatetime;
 ---
 
 <li class="post-row">
-  <Cover title={title} tags={tags} class="post-row-cover" />
+  <Cover title={data.title} tags={data.tags} sizes="80px" />
   <div>
-    <a
-      href={getPostUrl(id, filePath, Astro.currentLocale)}
-      class="post-link"
+    <h2 class="post-title">
+      <a href={getPostUrl(id, filePath, Astro.currentLocale)}>{data.title}</a>
+    </h2>
+    <time
+      class="text-muted-foreground text-[0.9375rem]"
+      datetime={date.toISOString()}
     >
-      <Heading class="post-title" transition:name={toTransitionName(id)}>
-        {title}
-      </Heading>
-    </a>
-    <p class="text-muted-foreground mb-2">{description}</p>
-    <Datetime {...props} />
+      {formatDate(date)}
+    </time>
   </div>
 </li>

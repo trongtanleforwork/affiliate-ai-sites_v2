@@ -1,5 +1,6 @@
 ---
 import Layout from "./Layout.astro";
+import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import config from "@/config";
 
 type Props = {
@@ -23,7 +24,7 @@ const structuredData = {
   description,
   mainEntityOfPage: canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href,
   publisher: { "@type": "Organization", name: site.title, url: site.url },
-  image: ogImage,
+  image: ogImage ?? new URL(resolveDefaultOgImagePath(config), Astro.site).href,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
@@ -36,11 +37,8 @@ const structuredData = {
 };
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<Layout {title} {description} {ogImage} {canonicalURL} ogType="article">
   <Fragment slot="head">
-    <!-- Override og:type for article pages -->
-    <meta property="og:type" content="article" />
-
     {
       pubDatetime && (
         <meta
@@ -63,6 +61,7 @@ const structuredData = {
       is:inline
       set:html={JSON.stringify(structuredData)}
     />
+    <slot name="head" />
   </Fragment>
 
   <slot />

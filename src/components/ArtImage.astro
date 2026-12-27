@@ -1,0 +1,25 @@
+---
+import type { Art } from "@/art";
+
+type Props = {
+  art: Pick<Art, "large" | "small">;
+  sizes: string;
+  alt?: string;
+  eager?: boolean;
+  class?: string;
+};
+
+const { art, sizes, alt = "", eager = false, class: className } = Astro.props;
+---
+
+<img
+  src={art.small.src}
+  srcset={`${art.small.src} ${art.small.width}w, ${art.large.src} ${art.large.width}w`}
+  sizes={sizes}
+  width={art.large.width}
+  height={art.large.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  class={className}
+/>

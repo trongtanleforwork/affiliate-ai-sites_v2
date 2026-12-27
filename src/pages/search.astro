@@ -27,7 +27,10 @@ const pagefindBundlePath = getAssetPath("pagefind/");
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.searchTitle} | ${config.site.title}`}>
+<Layout
+  title={`${t.pages.searchTitle} | ${config.site.title}`}
+  description={`${t.pages.searchDesc} ${config.site.description}`}
+>
   <Header />
 
   <Breadcrumb />
@@ -35,7 +38,6 @@ const t = useTranslations(locale);
   <Main pageTitle={t.pages.searchTitle} pageDesc={t.pages.searchDesc}>
     <div
       id="pagefind-search"
-      transition:persist
       data-backurl={backUrl}
       data-bundle-path={pagefindBundlePath}
     >
@@ -111,29 +113,33 @@ const t = useTranslations(locale);
     });
   }
 
-  document.addEventListener("astro:after-swap", () => {
-    const pagefindSearch = document.querySelector("#pagefind-search");
-
-    // if pagefind search form already exists, don't initialize search component
-    if (pagefindSearch && pagefindSearch.querySelector("form")) return;
-
-    initSearch();
-  });
   initSearch();
 </script>
 
 <style is:global>
   #pagefind-search {
+    --pagefind-ui-scale: 1;
     --pagefind-ui-font: var(--font-app);
     --pagefind-ui-text: var(--foreground);
     --pagefind-ui-background: var(--background);
     --pagefind-ui-border: var(--border);
     --pagefind-ui-primary: var(--accent);
     --pagefind-ui-tag: var(--background);
-    --pagefind-ui-border-radius: 0.375rem;
+    --pagefind-ui-border-radius: 1.375rem;
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-image-border-radius: 8px;
     --pagefind-ui-image-box-ratio: 3 / 2;
+
+    .pagefind-ui__result-excerpt {
+      font-size: 1rem;
+    }
+
+    mark {
+      padding-inline: 0.1em;
+      border-radius: 0.25em;
+      background: color-mix(in oklab, var(--bright), transparent 45%);
+      color: inherit;
+    }
 
     form::before {
       background-color: var(--foreground);
