@@ -1,6 +1,7 @@
 ---
 author: Tan Le
 pubDatetime: 2026-08-01T00:00:00Z
+modDatetime: 2026-12-27T00:00:00Z
 title: Privacy Policy
 slug: policy/privacy-policy
 featured: false
@@ -36,7 +37,7 @@ We use this information solely to respond to your specific inquiries or support 
 ## 2. Cookies and Outbound Affiliate Tracking
 
 ### How Affiliate Tracking Works
-OkeyReview Tech operates as an independent tech review platform and participates in affiliate marketing programs. When you click an outbound link to evaluate or buy software, third-party affiliate networks (including **Impact.com**, **PartnerStack**, **Rewardful**, **FirstPromoter**, or merchant-specific platforms) may set a temporary tracking cookie in your browser.
+Our articles currently contain no affiliate links. See our [Affiliate Disclosure](/posts/policy/affiliate-disclosure/) for the current status. If we add affiliate links, the vendor's site may set a temporary tracking cookie in your browser when you click one.
 
 * **Cookie Purpose:** The cookie contains a unique identifier used exclusively to attribute qualifying referrals and calculate commissions if a transaction takes place.
 * **Duration:** Tracking cookies typically persist for 30 to 90 days depending on the vendor's policy.

@@ -5,7 +5,7 @@
  * - wide tables scroll inside a wrapper instead of the whole page
  * - outbound links open in a new tab, affiliate links are marked as sponsored
  */
-const AFFILIATE = /[?&](ref|aff|aff_id|affiliate|tag|via|fpr|irclickid)=/i;
+export const AFFILIATE = /[?&](ref|aff|aff_id|affiliate|tag|via|fpr|irclickid)=/i;
 
 const textOf = node =>
   node.type === "text"

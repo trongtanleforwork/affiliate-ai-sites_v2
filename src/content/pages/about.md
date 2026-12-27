@@ -41,7 +41,7 @@ We do not publish speed, accuracy or quality scores that we have not measured. I
 
 ## 4. Founder & Editorial Leadership
 
-**Tan Le** is the Founder and Lead Editor of OkeyReview Tech. With years of experience researching software architectures, AI model deployments, and web performance optimization, Tan oversees every comparison published on the site.
+**Tan Le** is the Founder and Lead Editor of OkeyReview Tech. Tan oversees every comparison published on the site.
 
 ---
 

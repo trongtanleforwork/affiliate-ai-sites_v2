@@ -17,6 +17,7 @@ import EditPost from "./_components/EditPost.astro";
 import ShareLinks from "./_components/ShareLinks.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import config from "@/config";
+import { AFFILIATE } from "@/utils/rehypeReview.js";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -96,6 +97,7 @@ const {
 const { Content, headings } = await render(post);
 const sections = headings.filter(heading => heading.depth === 2);
 const isPolicy = !isReview(post);
+const hasAffiliateLink = !isPolicy && AFFILIATE.test(post.body ?? "");
 // Search results cut off long titles, so the site name only joins short ones.
 const headTitle =
   title.length > 45 ? title : `${title} | ${config.site.title}`;
@@ -163,7 +165,7 @@ const ogImage = ogImageUrl
         <h1>{title}</h1>
         <Datetime {pubDatetime} {modDatetime} {timezone} class="mt-5 mb-3" />
         {
-          !isPolicy && (
+          hasAffiliateLink && (
             <p class="disclosure" data-pagefind-ignore>
               Some links may earn us a commission at no extra cost to you.{" "}
               <a

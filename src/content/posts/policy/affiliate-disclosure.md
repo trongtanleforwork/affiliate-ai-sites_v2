@@ -10,21 +10,20 @@ tags:
   - policies
   - legal
   - compliance
-description: "Official FTC compliance and affiliate relationship disclosure for OkeyReview Tech (Impact.com, PartnerStack, Rewardful, and direct SaaS affiliate programs)."
+description: "How OkeyReview Tech handles affiliate links, our current affiliate status, and how we keep our software comparisons independent."
 ---
 
-At **OkeyReview Tech** ([https://tech.okeyreview.com/](https://tech.okeyreview.com/)), we hold transparency, editorial integrity, and reader trust as our highest priorities. This disclosure statement outlines our revenue model, affiliate partnerships, and editorial approach in strict compliance with the Federal Trade Commission (FTC) 16 CFR Part 255 Guidelines on Endorsements and Testimonials in Advertising, as well as global advertising standards.
+At **OkeyReview Tech** ([https://tech.okeyreview.com/](https://tech.okeyreview.com/)), we hold transparency, editorial integrity, and reader trust as our highest priorities. This disclosure statement outlines our revenue model, affiliate links, and editorial approach in strict compliance with the Federal Trade Commission (FTC) 16 CFR Part 255 Guidelines on Endorsements and Testimonials in Advertising, as well as global advertising standards.
 
 ## 1. FTC Affiliate Disclosure & Compensation Model
 
-In accordance with FTC regulations, please assume that various links across [https://tech.okeyreview.com/](https://tech.okeyreview.com/) are **affiliate links**. 
+As of December 2026, **there are no affiliate links in the articles on OkeyReview Tech**. We earn nothing when you follow a link to a vendor.
 
-When you click on these links and subsequently purchase a subscription, license, or software plan from a vendor, OkeyReview Tech may receive a referral commission or compensation from the vendor or affiliate network (such as **Impact.com**, **PartnerStack**, **Rewardful**, **ShareASale**, or direct B2B/SaaS affiliate partnerships).
+We may add affiliate links in the future. If we do, we will mark them on the page and update this disclosure. If you buy through one of those links, the vendor may pay us a commission.
 
 ### Key Takeaways for Readers:
-* **No Extra Cost to You:** Clicking an affiliate link and completing a purchase **never** increases the price you pay.
-* **Exclusive Discounts & Perks:** In many circumstances, our direct relationships with software vendors allow us to provide readers with negotiated discount coupons, extended trial tiers, or exclusive promo codes.
-* **Tracking Attribution:** When clicking an outbound link, a temporary tracking cookie is placed by the affiliate platform to attribute the referral. Please review our [Privacy Policy](/posts/policy/privacy-policy/) for full cookie details.
+* **No Extra Cost to You:** An affiliate link does not increase the price you pay.
+* **Tracking Attribution:** When you click an affiliate link, the vendor may place a temporary cookie to record the referral. Please review our [Privacy Policy](/posts/policy/privacy-policy/) for full cookie details.
 
 ## 2. Strict Editorial Independence
 
@@ -35,19 +34,9 @@ Our software comparisons and editorial verdicts are produced with complete edito
 3. **Clear About Testing:** Unless a page says otherwise, we have not tested or benchmarked the tools ourselves.
 4. **Balanced Reporting:** Every software evaluation clearly identifies both strengths ("Pros") and weaknesses or operational bottlenecks ("Cons").
 
-## 3. Affiliate Networks & Direct SaaS Partnerships
+## 3. Contact & Compliance Inquiries
 
-OkeyReview Tech participates in various affiliate networks and partner programs, including but not limited to:
-* **PartnerStack** (B2B SaaS & Productivity software)
-* **Impact.com** (Enterprise tech, AI developer tools, Cloud platforms)
-* **Rewardful & FirstPromoter** (Specialized AI startups and developer infrastructure)
-* **Direct Vendor Affiliate Programs**
-
-These partnerships help pay for hosting and research.
-
-## 4. Contact & Compliance Inquiries
-
-If you have any questions, feedback, or inquiries regarding our affiliate partnerships or editorial guidelines, please contact our editorial team:
+If you have any questions, feedback, or inquiries regarding our affiliate links or editorial guidelines, please contact our editorial team:
 
 * **Founder & Lead Editor:** Tan Le
 * **Official Editorial Support:** [info.okeyreview@gmail.com](mailto:info.okeyreview@gmail.com)

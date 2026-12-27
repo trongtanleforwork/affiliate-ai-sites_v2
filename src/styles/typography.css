@@ -93,8 +93,10 @@
       @apply flex-[1_0_100%] bg-inherit p-0;
     }
 
+    /* Used for our own notes, so no quotation marks or italics. */
     blockquote {
-      @apply border-s-accent/80 wrap-break-word opacity-80;
+      @apply border-s-accent/80 wrap-break-word not-italic opacity-80;
+      quotes: none;
     }
 
     details:not(.callout) {
