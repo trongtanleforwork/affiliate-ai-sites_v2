@@ -16,11 +16,11 @@ Welcome to **OkeyReview Tech** ([https://tech.okeyreview.com/](https://tech.okey
 
 ## 1. Editorial Nature & Informational Purposes
 
-All articles, comparison benchmarks, pricing breakdowns, API test results, and software evaluations published on OkeyReview Tech are provided strictly for educational and informational purposes:
+All articles, comparisons and pricing breakdowns published on OkeyReview Tech are provided strictly for educational and informational purposes:
 
 * **Dynamic Software Market:** SaaS providers frequently alter their feature tiers, token pricing, API rate limits, and subscription models without prior notice.
-* **Accuracy Efforts:** While our team conducts rigorous hands-on testing and endeavors to keep all data accurate, OkeyReview Tech does not make warranties regarding the complete, real-time precision of third-party SaaS specifications.
-* **Independent Evaluation:** Content on this website represents the editorial assessments and benchmark testing of our team. Readers should perform their own technical verification before deploying software tools in mission-critical business environments.
+* **Accuracy Efforts:** While we check our sources and try to keep all data accurate, OkeyReview Tech does not make warranties regarding the complete, real-time precision of third-party SaaS specifications.
+* **Independent Evaluation:** Content on this website represents our editorial assessment of published information. Readers should perform their own technical verification before deploying software tools in mission-critical business environments.
 
 ## 2. Third-Party Transactions & Merchant Disclaimers
 
@@ -32,7 +32,7 @@ OkeyReview Tech functions exclusively as an independent tech publication and eva
 
 ## 3. Intellectual Property Rights
 
-* All original written evaluations, benchmark graphics, custom comparison tables, site architecture, and branding on OkeyReview Tech are the exclusive intellectual property of OkeyReview Tech and Tan Le.
+* All original written comparisons, graphics, custom comparison tables, site architecture, and branding on OkeyReview Tech are the exclusive intellectual property of OkeyReview Tech and Tan Le.
 * All third-party trademarks, logos, and brand names mentioned remain the property of their respective owners and are used solely for identification, educational comparison, and editorial review purposes under Fair Use principles.
 * Unauthorized scraping, automated harvesting, or republishing of our full text without explicit written consent is strictly prohibited.
 

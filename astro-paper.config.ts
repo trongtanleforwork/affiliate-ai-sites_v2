@@ -5,7 +5,7 @@ export default defineAstroPaperConfig({
     url: "https://tech.okeyreview.com/",
     title: "OkeyReview Tech",
     description:
-      "Authoritative evaluations, LLM benchmarks, in-depth SaaS reviews, and developer tool comparisons to help tech teams and builders choose the right software.",
+      "Clear comparisons of AI tools, SaaS and developer software, based on published pricing, limits and documentation, to help teams choose the right tool.",
     author: "Tan Le",
     profile: "https://tech.okeyreview.com/about/",
     ogImage: "og.png",

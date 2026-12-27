@@ -1,7 +1,8 @@
 ---
 author: Tan Le
 pubDatetime: 2026-08-14T16:00:00Z
-title: "Cloudflare Pages vs Vercel: 2026 Static Site & Edge Compute Deployment Benchmark"
+modDatetime: 2026-12-27T01:26:00Z
+title: "Cloudflare Pages vs Vercel for Static Sites: 2026 Limits & Pricing Compared"
 featured: false
 draft: false
 tags:
@@ -9,120 +10,92 @@ tags:
   - jamstack
   - web-performance
   - devops
-description: "Comprehensive benchmark comparing Cloudflare Pages vs Vercel. We test global TTFB latency, edge compute limits, build times, and bandwidth pricing."
+description: "Cloudflare Pages vs Vercel for static sites compared on published 2026 limits: bandwidth, builds, file limits, functions, commercial use and monthly cost."
 ---
 
-Deploying modern Jamstack architectures, Astro SSG builds, Next.js applications, and single-page apps (SPAs) requires balancing edge compute speed, build pipeline stability, and predictable cloud hosting bills. **Cloudflare Pages** (powered by Cloudflare's 330+ global edge network) and **Vercel** (the creators of Next.js and pioneers of frontend developer experience) represent the two premier platforms in this domain.
+For a static site, both platforms do the basics well: connect a Git repository, push, and the site goes live worldwide. The differences appear in what is free, what counts as commercial use, and what happens when traffic jumps.
 
-To provide clear engineering guidance for tech teams and website owners, our DevOps testing lab deployed identical test applications across both providers: an Astro static content site (350 pages), a Next.js 15 dynamic App Router web application, and a high-frequency edge API function. Over 30 days, we gathered telemetry on Time-to-First-Byte (TTFB) across 18 global regions, build execution speeds, and bandwidth overage costs.
+> **How this comparison was made:** we used each company's published limits and pricing, checked in December 2026. We have not run latency or build-speed tests. Okeyreview is hosted on Cloudflare, so take that into account.
 
-## Quick Verdict & Key Takeaways
+## Quick Verdict
 
-* **Top Pick for Zero-Cost Bandwidth & Static Performance:** **Cloudflare Pages** – Free unlimited bandwidth, zero egress charges, ultra-low global TTFB via the Cloudflare Anycast CDN, and native KV/D1 database bindings.
-* **Top Pick for Next.js Developer Experience & Serverless Ecosystem:** **Vercel** – Flawless Next.js App Router optimization, instant preview deployments, visual comments, and seamless serverless functions.
-* **Testing Environment:** 18 global test probes measuring TTFB across North America, Europe, Asia-Pacific, South America, and Africa.
-* **Our Overall Rating:** Cloudflare Pages (4.9 / 5.0) vs Vercel (4.7 / 5.0)
+* **For a static blog, documentation or an affiliate site:** Cloudflare Pages. Requests for static files are free and unlimited, and the free plan does not rule out commercial sites.
+* **For a Next.js app built by a team:** Vercel, which develops Next.js and offers the closest integration.
 
 ---
 
-## Comparison Matrix & Pricing Breakdown
+## Limits and Prices Compared
 
-| Platform / Metric | Cloudflare Pages | Vercel |
+| | Cloudflare Pages | Vercel |
 | :--- | :--- | :--- |
-| **Global Edge Network** | 330+ Anycast edge data centers worldwide | 100+ points of presence (AWS/GCP edge infrastructure) |
-| **Bandwidth Limits** | **Unlimited free bandwidth** (Zero egress fees) | 100GB/mo free; 1TB/mo on Pro ($20/seat); $40/100GB overage |
-| **Build Minutes** | 500 builds/month free; unlimited concurrent builds on paid | 6,000 build minutes/month on Pro; 1 concurrent build free |
-| **Serverless & Edge Compute** | Cloudflare Workers (V8 isolate runtimes, 0ms cold starts) | Vercel Serverless Functions (Node.js/Edge runtimes) |
-| **Custom Domain SSL** | Instant automated TLS, Cloudflare DDoS protection | Automated Let's Encrypt certificates |
-| **Pricing / Pro Plan** | Free tier is exceptionally generous; Workers Paid from $5/mo | Hobby (Free); Pro ($20/user/mo); Enterprise (Custom) |
-| **Best For** | Astro, Hugo, Vite, high-traffic content sites, SaaS backends | Next.js projects, frontend product teams, rapid staging workflows |
+| **Free plan** | Yes | Hobby, for personal, non-commercial use |
+| **Static traffic on the free plan** | Free and unlimited requests | 100 GB transfer and 1 million requests a month |
+| **Free builds** | 500 a month, one at a time | See the current limits page |
+| **Files per site (free)** | 20,000, up to 25 MiB each | See the current limits page |
+| **First paid step** | Workers Paid, $5/month, for server-side code | Pro, $20/month, with $20 of usage credit |
+| **When you pass a free limit** | Functions stop or need a paid plan; static files carry on | The Hobby project can be paused |
 
 ---
 
-## In-Depth Benchmark & Hands-On Performance
+## How They Compare
 
-### 1. Global Time-to-First-Byte (TTFB) Latency
+### Static files
+Cloudflare does not charge for requests for static assets. On Vercel's Hobby plan there is a monthly allowance. The Pro plan now includes a flat-rate CDN allowance, which makes traffic costs easier to predict than the older per-gigabyte billing.
 
-We measured the raw response time of static HTML and asset delivery across 18 worldwide edge testing nodes over 50,000 synthetic requests.
+### Commercial use
+Vercel's Hobby plan is for personal, non-commercial projects. A site that earns money from ads, affiliate links or clients belongs on Pro. This is the most common surprise for small publishers.
 
-```
-[Global Average TTFB - Static Astro Build (18 Regions)]
-Cloudflare Pages: |============| 34ms
-Vercel:           |==================| 58ms
-```
+### Server-side code
+Pages Functions use the Workers allowance: 100,000 requests a day free, or 10 million a month in the $5 plan and $0.30 for each extra million. Vercel bills functions by CPU time, memory and number of calls. For light use, both are inexpensive. For heavy use, estimate with your own numbers.
 
-* **Cloudflare Pages:** Averaged **34ms TTFB** globally. Because Cloudflare owns its global physical fiber and routing infrastructure, requests in high-latency regions (Southeast Asia, Latin America, Eastern Europe) routed to local edge caches with under 40ms latency.
-* **Vercel:** Averaged **58ms TTFB** globally. North American and Western European nodes were blisteringly fast (~28ms), but regions further from major AWS availability zones experienced higher round-trip caching latency.
-
-### 2. Edge Compute & Cold-Start Behavior
-
-#### Cloudflare Workers on Pages
-Cloudflare executes compute functions inside V8 isolates rather than containerized Node.js containers. This architecture completely eliminates cold starts (**0ms cold start latency**). Connecting to edge databases like Cloudflare D1 (SQL) or Cloudflare KV takes single-digit milliseconds.
-
-#### Vercel Serverless & Fluid Compute
-Vercel's Edge runtime is exceptionally fast, but full Node.js Serverless Functions can experience cold-start delays of **250ms to 600ms** if not frequently invoked. However, Vercel's deep native integration with Next.js Server Actions and Incremental Static Regeneration (ISR) is unmatched in developer ergonomics.
-
-### 3. Pricing Scalability & The "Bill Shock" Factor
-
-Bandwidth overages are the most critical financial consideration when choosing between these platforms:
-
-```
-[Simulated Scenario: High-Traffic Tech Blog (5TB Bandwidth / Month)]
-Cloudflare Pages:  $0.00 (Included in Free and $5/mo Paid plans)
-Vercel Pro:        $20.00 (Base Pro) + $160.00 (4TB overage at $40/100GB) = $180.00/month
-```
-
-For media-heavy websites, documentation hubs, or viral blogs, Cloudflare's **zero-egress policy** guarantees you will never receive an unexpected four-figure hosting invoice.
+### Frameworks
+Astro, Hugo, Eleventy and similar generators work well on both. For Next.js, new features arrive on Vercel first, and some need an adapter elsewhere.
 
 ---
 
-## Pros & Cons Breakdown
+## Pros and Cons
 
-### Cloudflare Pages
-* **Pros:**
-  * 100% free unlimited bandwidth with zero bandwidth overage fees.
-  * 0ms cold-start V8 Worker isolates running on 330+ edge locations.
-  * Enterprise-grade DDoS mitigation, WAF, and bot protection included.
-  * Native integration with Cloudflare R2 (zero-egress object storage) and D1 SQL.
-* **Cons:**
-  * Node.js runtime compatibility requires explicit polyfills for certain legacy npm packages.
-  * Web analytics and dashboard UI is more utility-focused than designer-friendly.
+**Cloudflare Pages**
+* **Pros:** generous free plan; DNS, security and storage in the same account; low cost for functions.
+* **Cons:** one build at a time on Free; Workers is not full Node.js, so some packages need changes.
 
-### Vercel
-* **Pros:**
-  * Best-in-class developer experience for Next.js, SvelteKit, and Nuxt.
-  * Instant Git preview deployments with live collaborative canvas comments.
-  * Built-in Vercel AI SDK and native OpenTelemetry performance monitoring.
-  * Extremely intuitive UI and team permission controls.
-* **Cons:**
-  * Bandwidth overage pricing ($40 per 100GB) can lead to bill shock on high-traffic sites.
-  * Per-seat pricing ($20/user/mo) gets costly for large development organizations.
+**Vercel**
+* **Pros:** polished preview and team workflow; best match for Next.js.
+* **Cons:** free plan is not for commercial sites; more usage items to watch.
 
 ---
 
-## Buyer's Guide: How to Choose the Right Tool
+## Checklist Before You Choose
 
-1. **Framework Alignment:** If your application is built with **Astro, Svelte, Hugo, Vite, or standard SSG**, **Cloudflare Pages** is the superior, more cost-effective choice. If your tech stack is deeply anchored in **Next.js App Router, React Server Components (RSC), and Server Actions**, **Vercel** provides the smoothest integration.
-2. **Traffic Volatility & Media Assets:** If your site hosts downloadable software binaries, high-resolution documentation assets, or experiences sudden viral traffic spikes, Cloudflare's zero-egress policy eliminates financial risk.
-3. **Team Collaboration:** Vercel's preview comment toolbar allows product managers and designers to highlight UI bugs directly on staging URLs without leaving the browser.
-
----
-
-## Frequently Asked Questions (FAQ)
-
-### Q1: Can I deploy Astro sites to Cloudflare Pages for free?
-Yes. Astro sites deploy seamlessly to Cloudflare Pages via GitHub/GitLab integration with zero hosting costs, full SSL, and automated builds.
-
-### Q2: Does Cloudflare Pages support custom domains with SSL?
-Yes. Custom domains on Cloudflare Pages receive automated TLS encryption certificates and worldwide DNS Anycast routing within seconds.
-
-### Q3: Is Vercel worth the cost for small development teams?
-For teams actively building complex Next.js SaaS products, Vercel's developer velocity, preview branches, and integrated AI SDK features easily offset the $20/month per-seat price.
+1. Does the site earn money? If so, leave Vercel Hobby out.
+2. Count the files in your build folder and look for anything over 25 MiB.
+3. List the parts that need server code.
+4. Set usage alerts on day one.
+5. Keep your domain registered separately, so that you can move.
 
 ---
 
-## Final Verdict & Recommendation
+## Frequently Asked Questions
 
-For static websites, Astro blogs, open-source documentation hubs, and high-traffic publications, **Cloudflare Pages is our top overall recommendation for 2026** due to its unbeatable global TTFB and unlimited free bandwidth.
+### Which one is faster?
+We have not measured it. Both serve static files from a global network. Large images, fonts and scripts usually affect speed more than the choice of host.
 
-For product teams building full-stack Next.js web applications that depend on React Server Components, **Vercel** remains the gold standard developer platform.
+### Should I use Pages or Workers on Cloudflare?
+Both can host static sites. Workers now supports static assets and more Cloudflare features, so look at both for a new project.
+
+### Is moving between them hard?
+For a purely static site, no: change the build settings and DNS. Redirects, headers and functions need converting.
+
+---
+
+## Bottom Line
+
+For static sites, **Cloudflare** offers more at no cost and allows commercial use. **Vercel** earns its price when a team builds with Next.js and uses previews every day.
+
+## Sources
+
+* [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/)
+* [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
+* [Vercel pricing](https://vercel.com/pricing)
+* [Vercel terms of service](https://vercel.com/legal/terms) (section on the Hobby plan)
+* [Vercel fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
